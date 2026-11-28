@@ -45,10 +45,6 @@ Reply with a quick reply and send:
 
 ![Quick reply and send](figures/usecase-quick-reply.png)
 
-### Site map
-
-![Site map and flow](figures/sitemap.png)
-
 ## Requirements
 
 - A PC with Python 3.11 or newer, or [uv](https://docs.astral.sh/uv/)
