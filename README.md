@@ -1,16 +1,57 @@
-# Communic-aid
+# Communic-Aid
 
 A hands-free messaging app for people with motor impairments. You select buttons by looking at
 them, and risky actions (send, call, delete) ask for a second signal: blink and hold, raised
 eyebrows, saying "go", or a switch. Two learners adapt the dwell time and the signal to each person.
 
+**Demo video:** [watch on YouTube](https://www.youtube.com/watch?v=sYmek2TCJ_4)
+
 ![System architecture](figures/architecture.svg)
 
 An iPhone senses, a Python core on the computer makes every decision, and the browser draws.
 
+## How it works
+
+Every action has a risk tier. Navigation and typing fire after a dwell; send, call and delete
+also ask for a confirmation signal. The same action asks different people for different signals:
+
+### Dwell time adaptation
+
+The dwell learner shortens or lengthens the dwell for each person, tier and context, from what
+they do next (undo, give up, or carry on). The grouped keyboard keeps targets large for shaky gaze.
+
+![Grouped keyboard and adaptive dwell](figures/adaptive-dwell-design.png)
+
+From the study: one participant's dwell over all sessions, one panel per context group and one
+line per tier. It starts at 1500 ms, holds for a warm-up, then settles; accidents push it back up.
+
+![Dwell adaptation for P1](figures/dwell-adaptation-p1.png)
+
+### Use cases
+
+Send a message, then undo it within 5 seconds:
+
+![Send and undo](figures/usecase-send-undo.png)
+
+Call a contact, confirmed with blink and hold:
+
+![Call with blink](figures/usecase-call-blink.png)
+
+Delete a message, confirmed with raised eyebrows:
+
+![Delete with eyebrows](figures/usecase-delete-eyebrows.png)
+
+Reply with a quick reply and send:
+
+![Quick reply and send](figures/usecase-quick-reply.png)
+
+### Site map
+
+![Site map and flow](figures/sitemap.png)
+
 ## Requirements
 
-- A Mac with Python 3.11 or newer, or [uv](https://docs.astral.sh/uv/)
+- A PC with Python 3.11 or newer, or [uv](https://docs.astral.sh/uv/)
 - For gaze: an iPhone with Face ID, Xcode to install the phone app, and both devices on the same Wi-Fi
 
 ## Setup
